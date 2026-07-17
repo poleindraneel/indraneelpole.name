@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indraneel Pole — Software Architect, AI Researcher & Writer</title>
+  <meta name="description" content="Indraneel Pole — Software Solutions Architect at daenet, Visiting Lecturer in Machine Learning at Frankfurt UAS, and PhD candidate in AI &amp; ML at the University of Plymouth. Writing on AI, engineering and culture in English and Marathi." />
+  <meta name="author" content="Indraneel Pole" />
+  <link rel="canonical" href="https://indraneelpole.name/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Indraneel Pole — Software Architect, AI Researcher & Writer" />
+  <meta property="og:description" content="Building software systems, teaching machines to learn, and writing about both — in two languages." />
+  <meta property="og:url" content="https://indraneelpole.name/" />
+  <meta property="og:image" content="https://indraneelpole.name/img/headshot.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@indraneelpole" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1428'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' fill='%23E9A23B' text-anchor='middle'%3Ei%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Marathi:ital@0;1&family=Mukta:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Indraneel Pole",
+    "jobTitle": "Software Solutions Architect",
+    "worksFor": { "@type": "Organization", "name": "daenet" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Frankfurt am Main", "addressCountry": "Germany" },
+    "email": "contact@indraneelpole.name",
+    "url": "https://indraneelpole.name/",
+    "sameAs": [
+      "https://www.linkedin.com/in/ipole/",
+      "https://medium.com/@pole.indraneel",
+      "https://indraneelpole.substack.com/",
+      "https://x.com/indraneelpole",
+      "https://developers.de/author/indraneel/"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="wordmark" href="#top" aria-label="Indraneel Pole — home">
+        <span class="wordmark__latin">Indraneel<span class="wordmark__dot">.</span>Pole</span>
+        <span class="wordmark__deva" aria-hidden="true">इंद्रनील</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#writing">Writing</a>
+        <a href="#speaking">Speaking</a>
+        <a href="#contact" class="nav__cta">Contact</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__watermark">पोळ</span>
+        <svg class="hero__lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M-50,120 C300,60 500,260 850,180 1100,120 1300,240 1300,240" />
+            <path d="M-50,300 C280,240 560,420 900,320 1120,255 1300,380 1300,380" />
+            <path d="M-50,480 C320,420 520,560 880,470 1140,405 1300,520 1300,520" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="wrap hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Frankfurt · Architect · Researcher · Writer</p>
+          <h1 class="hero__title">Indraneel<br />Pole</h1>
+          <p class="hero__lead">I build software systems, teach machines to learn, and write about both — <em>in two languages.</em></p>
+
+          <ul class="hero__chips" aria-label="Affiliations">
+            <li>Software Solutions Architect · <strong>daenet</strong></li>
+            <li>Visiting Lecturer · <strong>Frankfurt UAS</strong></li>
+            <li>PhD Candidate · <strong>Univ. of Plymouth</strong></li>
+          </ul>
+
+          <div class="hero__actions">
+            <a href="#writing" class="btn btn--solid">Read the writing</a>
+            <a href="#contact" class="btn btn--ghost">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="hero__portrait">
+          <div class="portrait">
+            <img src="img/headshot.jpg" alt="Portrait of Indraneel Pole" width="480" height="480" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__now" aria-label="Currently">
+        <div class="wrap hero__now-inner">
+          <span class="hero__now-label">Now</span>
+          <ul id="now-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / PILLARS -->
+    <section class="section section--about" id="about">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__index">01</span>
+          <h2 class="section__title">Working where theory<br /> meets practice</h2>
+        </div>
+        <div class="about__grid">
+          <p class="about__lead">
+            For over a decade I've designed and shipped scalable software on Microsoft Azure — while, in parallel, teaching
+            machine learning and pursuing a PhD in how intelligent systems actually learn. I like living at that intersection:
+            building real systems, explaining hard ideas clearly, and figuring out how machines might be trained and understood better.
+          </p>
+          <div class="pillars">
+            <article class="pillar">
+              <span class="pillar__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg>
+              </span>
+              <h3>Build</h3>
+              <p>Cloud-native architecture, .NET back-ends, Angular front-ends and the DevOps to ship them.</p>
+            </article>
+            <article class="pillar">
+              <span class="pillar__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M21 7v6"/><path d="M7 9.5V15c0 1.4 2.2 3 5 3s5-1.6 5-3V9.5"/></svg>
+              </span>
+              <h3>Teach</h3>
+              <p>Machine learning for engineers at Frankfurt UAS — theory paired with Python you can run.</p>
+            </article>
+            <article class="pillar">
+              <span class="pillar__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+              </span>
+              <h3>Research</h3>
+              <p>A PhD on biologically-inspired learning and hierarchical models of cognition.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / EXPERIENCE -->
+    <section class="section section--work" id="work">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__index">02</span>
+          <h2 class="section__title">Experience</h2>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH + EDUCATION + SKILLS -->
+    <section class="section section--research" id="research">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__index">03</span>
+          <h2 class="section__title">Research &amp; foundations</h2>
+        </div>
+
+        <div class="research__grid">
+          <div class="research__lead">
+            <p class="research__program" id="research-program"></p>
+            <p class="research__school" id="research-school"></p>
+            <p class="research__text" id="research-text"></p>
+            <ul class="tags" id="research-themes"></ul>
+          </div>
+
+          <div class="foundations">
+            <div class="found-block">
+              <h3 class="found-title">Education</h3>
+              <ul class="edu" id="education"></ul>
+            </div>
+            <div class="found-block">
+              <h3 class="found-title">Certifications</h3>
+              <ul class="certs" id="certifications"></ul>
+            </div>
+            <div class="found-block">
+              <h3 class="found-title">Languages</h3>
+              <ul class="langs" id="languages"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills">
+          <h3 class="found-title">Toolkit</h3>
+          <div class="skills__grid" id="skills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRITING — the dual hub -->
+    <section class="section section--writing" id="writing">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__index">04</span>
+          <h2 class="section__title">Writing</h2>
+        </div>
+        <p class="writing__intro">
+          Two notebooks. One in English on AI, machine learning and software engineering; one in Marathi — <span lang="mr">अनुदिनी</span> —
+          on culture, politics, philosophy and technology.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Choose a writing track">
+          <button class="tab is-active" role="tab" aria-selected="true" data-track="tech" id="tab-tech" aria-controls="panel-writing">
+            <span class="tab__label">Technical</span>
+            <span class="tab__meta">Medium · LinkedIn · developers.de</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-track="marathi" id="tab-marathi" aria-controls="panel-writing">
+            <span class="tab__label" lang="mr">मराठी</span>
+            <span class="tab__meta" lang="mr">अनुदिनी · Substack</span>
+          </button>
+        </div>
+
+        <div class="cards" id="panel-writing" role="tabpanel" aria-labelledby="tab-tech"></div>
+
+        <div class="writing__foot">
+          <a class="linkout" id="writing-more" href="#" target="_blank" rel="noopener">See all posts <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPEAKING & COMMUNITY -->
+    <section class="section section--speaking" id="speaking">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__index">05</span>
+          <h2 class="section__title">Speaking &amp; community</h2>
+        </div>
+        <p class="speaking__intro">
+          I speak on AI, cloud and software architecture — and co-organize <strong>Azure Meetup Frankfurt</strong>,
+          a 2,000-strong community around cloud and AI, since 2016.
+        </p>
+        <div class="talk-feature" id="talk-feature"></div>
+        <div class="talks-more">
+          <h3 class="found-title">Earlier talks</h3>
+          <ul id="talks-more"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--contact" id="contact">
+      <div class="wrap">
+        <div class="contact__inner">
+          <p class="eyebrow">Get in touch</p>
+          <h2 class="contact__title">Let's talk — building, teaching, or writing.</h2>
+          <a class="contact__email" id="contact-email" href="mailto:contact@indraneelpole.name">contact@indraneelpole.name</a>
+          <ul class="socials" id="socials"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="footer__mark" lang="mr">इंद्रनील पोळ</span>
+      <span class="footer__note">Frankfurt am Main · Built with plain HTML, CSS &amp; a little JavaScript.</span>
+      <a class="footer__top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

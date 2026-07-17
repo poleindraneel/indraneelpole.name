@@ -1,0 +1,17 @@
+# Local Claude Code config & memory — not part of the site
+.claude/
+
+# Private material — must NOT be published
+Profile.pdf
+
+# Original / unused source assets (the site uses the copies in img/ and media/)
+Indraneel.jpeg
+Indraneel Pole.png
+1750_1840_15b_Indraneel_Pole*.jpg
+*.jfif
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
+desktop.ini
+*.log
