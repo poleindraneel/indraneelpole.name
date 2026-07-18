@@ -112,6 +112,29 @@ window.SITE_DATA = {
       "Representation & context",
       "Hierarchical models of cognition",
     ],
+    // Current PhD project. The roadmap below is the static fallback; when the
+    // page loads it is refreshed live from the GitHub Milestones API (public repo).
+    project: {
+      name: "HALO",
+      fullName: "Heterarchical Associative Learning Orchestration",
+      tagline:
+        "A biologically-inspired cortical learning framework — heterarchical associative processing that learns without backpropagation, using sparse distributed representations and Hebbian, thalamus-style orchestration.",
+      owner: "poleindraneel",
+      repoName: "HALO",
+      repo: "https://github.com/poleindraneel/HALO",
+      highlights: [
+        "Sparse Distributed Representations + Hebbian learning",
+        "Thalamic relay & TRN entropy gating",
+        "Dopamine-modulated reliability scores",
+        "Weighted-vote SDR consensus — no backprop",
+      ],
+      milestones: [
+        { phase: "Phase 1", title: "Baseline Stabilization", status: "done", due: "Jun 2026", progress: "21 / 21", detail: "Foundational components complete — thalamic aggregation, dopamine signal, SDR utilities and integration tests: a fully non-stubbed, testable HALO pipeline." },
+        { phase: "Phase 2", title: "Contextual Task Suite", status: "active", due: "Sep 2026", progress: "0 / 10", detail: "Benchmark tasks for multi-context learning — sequence disambiguation, overlapping pattern contexts, context switching under noise — plus reproducible evaluation and logging." },
+        { phase: "Phase 3", title: "Multi-context Sparse Consensus", status: "planned", due: null, detail: "The core contribution: dynamic reliability-weighted voting over sparse representations for context disambiguation." },
+        { phase: "Phase 4", title: "Experimental Validation", status: "planned", due: null, detail: "Benchmarking against baselines (vanilla HTM, reservoir computing), ablation studies, and statistical analysis for publication." },
+      ],
+    },
   },
 
   education: [

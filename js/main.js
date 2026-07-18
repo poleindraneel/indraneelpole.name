@@ -80,6 +80,98 @@
   var themes = $("#research-themes");
   D.research.themes.forEach(function (t) { themes.appendChild(el("li", null, esc(t))); });
 
+  /* ---------- HALO — current PhD project (static + live GitHub milestones) ---------- */
+  (function () {
+    var P = D.research.project;
+    var host = document.getElementById("halo");
+    if (!P || !host) return;
+    host.classList.add("reveal");
+
+    var head = el("div", "halo__head");
+    head.appendChild(el("span", "halo__eyebrow", "Current PhD project"));
+    var nameEl = el("h3", "halo__name");
+    nameEl.appendChild(el("span", "halo__abbr", esc(P.name)));
+    nameEl.appendChild(el("span", "halo__full", esc(P.fullName)));
+    head.appendChild(nameEl);
+    head.appendChild(el("p", "halo__desc", esc(P.tagline)));
+    var tags = el("ul", "tags halo__tags");
+    P.highlights.forEach(function (h) { tags.appendChild(el("li", null, esc(h))); });
+    head.appendChild(tags);
+    var repo = el("a", "halo__repo");
+    repo.href = P.repo; repo.target = "_blank"; repo.rel = "noopener";
+    repo.innerHTML =
+      '<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">' +
+      '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>' +
+      '<span>View on GitHub</span>';
+    head.appendChild(repo);
+
+    var road = el("div", "halo__roadmap");
+    var rhead = el("div", "halo__roadmap-head");
+    rhead.appendChild(el("span", "found-title", "Roadmap"));
+    var liveEl = el("span", "halo__live");
+    rhead.appendChild(liveEl);
+    road.appendChild(rhead);
+    var ol = el("ol", "halo-tl");
+    road.appendChild(ol);
+
+    host.appendChild(head);
+    host.appendChild(road);
+
+    function statusLabel(s) { return s === "done" ? "Done" : s === "active" ? "In progress" : "Planned"; }
+
+    function renderMilestones(list, isLive) {
+      ol.innerHTML = "";
+      list.forEach(function (m) {
+        var li = el("li", "halo-ms halo-ms--" + m.status);
+        var top = el("div", "halo-ms__top");
+        top.appendChild(el("span", "halo-ms__phase", esc(m.phase)));
+        top.appendChild(el("span", "halo-ms__status", statusLabel(m.status)));
+        li.appendChild(top);
+        li.appendChild(el("h4", "halo-ms__title", esc(m.title)));
+        if (m.detail) li.appendChild(el("p", "halo-ms__detail", esc(m.detail)));
+        var meta = el("div", "halo-ms__meta");
+        if (m.due) meta.appendChild(el("span", null, "Target " + esc(m.due)));
+        if (m.progress) meta.appendChild(el("span", "halo-ms__prog", esc(m.progress) + " issues"));
+        if (m.due || m.progress) li.appendChild(meta);
+        ol.appendChild(li);
+      });
+      liveEl.textContent = isLive ? "live from GitHub" : "";
+    }
+
+    renderMilestones(P.milestones, false);
+
+    // Best-effort live refresh from the public GitHub Milestones API.
+    var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    fetch("https://api.github.com/repos/" + P.owner + "/" + P.repoName + "/milestones?state=all&per_page=100",
+          { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (data) {
+        if (!Array.isArray(data) || !data.length) return;
+        var mapped = data.map(function (m) {
+          var parts = String(m.title).split(/\s+[—–-]\s+/); // split only on spaced dashes
+          var phase = parts.shift();
+          var num = (phase.match(/\d+/) || ["99"])[0];
+          var due = "";
+          if (m.due_on) { var d = new Date(m.due_on); due = MON[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+          var total = (m.open_issues || 0) + (m.closed_issues || 0);
+          return {
+            _num: +num, phase: phase, title: parts.join(" — ") || m.title,
+            detail: m.description || "", state: m.state, due: due || null,
+            progress: total ? (m.closed_issues + " / " + total) : null,
+          };
+        }).sort(function (a, b) { return a._num - b._num; });
+
+        var seenActive = false;
+        mapped.forEach(function (m) {
+          if (m.state === "closed") m.status = "done";
+          else if (!seenActive) { m.status = "active"; seenActive = true; }
+          else m.status = "planned";
+        });
+        renderMilestones(mapped, true);
+      })
+      .catch(function () { /* keep the static roadmap */ });
+  })();
+
   /* ---------- Education ---------- */
   var edu = $("#education");
   D.education.forEach(function (e) {
