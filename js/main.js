@@ -351,4 +351,25 @@
   } else {
     document.querySelectorAll(".reveal").forEach(function (n) { n.classList.add("is-in"); });
   }
+
+  /* ---------- Analytics: outbound click tracking (GoatCounter) ----------
+   * Fires an event whenever a visitor clicks a link that leaves the site
+   * (writing cards, socials, CTAs), so I can see which content gets clicks. */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    if (!/^https?:\/\//i.test(a.getAttribute("href") || "")) return;
+    var u;
+    try { u = new URL(a.href); } catch (_) { return; }
+    if (u.hostname === location.hostname) return; // ignore internal links
+    if (!(window.goatcounter && window.goatcounter.count)) return; // analytics not loaded
+    var sec = a.closest("section");
+    var where = sec ? (sec.id || "section") : (a.closest("header") ? "nav" : a.closest("footer") ? "footer" : "page");
+    var label = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    window.goatcounter.count({
+      path: "out:" + u.hostname + u.pathname,
+      title: "→ " + (label || u.hostname) + " (" + where + ")",
+      event: true
+    });
+  }, { capture: true });
 })();
