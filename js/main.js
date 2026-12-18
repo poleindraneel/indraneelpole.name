@@ -270,26 +270,45 @@
   setTrack(location.hash === "#mr" ? "marathi" : "tech");
 
   /* ---------- Speaking ---------- */
-  var feat = D.speaking.featured;
-  var featWrap = $("#talk-feature");
-  featWrap.classList.add("reveal");
+  // Upcoming talk (optional) — a one-line banner above the featured talks
+  var up = D.speaking.upcoming;
+  var upWrap = $("#talk-upcoming");
+  if (up && upWrap) {
+    upWrap.appendChild(el("span", "talk-upcoming__label", "Up next"));
+    upWrap.appendChild(el("span", "talk-upcoming__text", esc(up.venue + (up.location ? " · " + up.location : ""))));
+    if (up.date) upWrap.appendChild(el("span", "talk-upcoming__when", esc(up.date)));
+    upWrap.hidden = false;
+  }
 
-  var gallery = el("div", "talk-feature__media");
-  feat.images.forEach(function (im) {
-    var img = el("img");
-    img.src = im.src; img.alt = im.alt; img.loading = "lazy";
-    gallery.appendChild(img);
+  // Featured talks — accepts one object or a list, newest first
+  var features = [].concat(D.speaking.featured || []);
+  var featHost = $("#talk-features");
+  features.forEach(function (feat) {
+    var featWrap = el("article", "talk-feature reveal" + (feat.imageStyle === "slides" ? " talk-feature--slides" : ""));
+
+    if (feat.images && feat.images.length) {
+      var gallery = el("div", "talk-feature__media");
+      feat.images.forEach(function (im) {
+        var img = el("img");
+        img.src = im.src; img.alt = im.alt; img.loading = "lazy";
+        gallery.appendChild(img);
+      });
+      featWrap.appendChild(gallery);
+    }
+
+    var featBody = el("div", "talk-feature__body");
+    var meta = el("div", "talk-feature__meta");
+    meta.appendChild(el("span", "talk__venue", esc(feat.venue)));
+    if (feat.date) meta.appendChild(el("span", "talk__date", esc(feat.date)));
+    featBody.appendChild(meta);
+    featBody.appendChild(el("h3", "talk-feature__title", esc(feat.title)));
+    featBody.appendChild(el("p", "talk__note", esc(feat.note)));
+    var featTags = el("ul", "tags");
+    (feat.tags || []).forEach(function (t) { featTags.appendChild(el("li", null, esc(t))); });
+    featBody.appendChild(featTags);
+    featWrap.appendChild(featBody);
+    featHost.appendChild(featWrap);
   });
-  featWrap.appendChild(gallery);
-
-  var featBody = el("div", "talk-feature__body");
-  featBody.appendChild(el("span", "talk__venue", esc(feat.venue)));
-  featBody.appendChild(el("h3", "talk-feature__title", esc(feat.title)));
-  featBody.appendChild(el("p", "talk__note", esc(feat.note)));
-  var featTags = el("ul", "tags");
-  (feat.tags || []).forEach(function (t) { featTags.appendChild(el("li", null, esc(t))); });
-  featBody.appendChild(featTags);
-  featWrap.appendChild(featBody);
 
   var moreList = $("#talks-more");
   D.speaking.more.forEach(function (s) {

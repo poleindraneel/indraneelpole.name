@@ -400,7 +400,30 @@ a { color: inherit; text-decoration: none; }
 .talk__venue { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
 .talk__note { margin: 0; font-size: 15px; color: var(--text-dim); line-height: 1.6; }
 
-/* Featured talk */
+/* Upcoming talk banner */
+.talk-upcoming {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  margin: 0 0 28px; padding: 14px 18px;
+  border: 1px dashed var(--line-2); border-radius: var(--r);
+}
+.talk-upcoming[hidden] { display: none; }
+.talk-upcoming__label { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--saffron); }
+.talk-upcoming__text { font-size: 15px; color: var(--text); }
+.talk-upcoming__when { font-family: var(--f-mono); font-size: 12px; color: var(--text-dim); }
+
+/* Featured talks */
+.talk-features { display: grid; gap: clamp(24px, 3vw, 36px); }
+.talk__date { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--text-dim); }
+.talk-feature__meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+/* Slide images: show the whole slide, never crop it */
+.talk-feature--slides .talk-feature__media { background: var(--ink); }
+.talk-feature--slides .talk-feature__media img { object-fit: contain; min-height: 0; aspect-ratio: 16 / 9; height: auto; }
+@media (min-width: 860px) {
+  .talk-feature--slides .talk-feature__media { grid-auto-rows: auto; align-content: center; }
+  /* Alternate the photo side, so stacked cards don't look like one repeated block */
+  .talk-feature:nth-child(even) { grid-template-columns: 1fr 1.05fr; }
+  .talk-feature:nth-child(even) .talk-feature__media { order: 2; }
+}
 .talk-feature {
   display: grid; grid-template-columns: 1fr; gap: 0;
   border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--ink);

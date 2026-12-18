@@ -27,6 +27,7 @@ window.SITE_DATA = {
     "Architecting cloud-native systems at daenet",
     "Researching biologically-inspired learning (PhD, Plymouth)",
     "Teaching Machine Learning at Frankfurt UAS",
+    "Next on stage: ECS 2027, Düsseldorf",
   ],
 
   /*
@@ -130,9 +131,10 @@ window.SITE_DATA = {
       ],
       milestones: [
         { phase: "Phase 1", title: "Baseline Stabilization", status: "done", due: "Jun 2026", progress: "21 / 21", detail: "Foundational components complete — thalamic aggregation, dopamine signal, SDR utilities and integration tests: a fully non-stubbed, testable HALO pipeline." },
-        { phase: "Phase 2", title: "Contextual Task Suite", status: "active", due: "Sep 2026", progress: "0 / 10", detail: "Benchmark tasks for multi-context learning — sequence disambiguation, overlapping pattern contexts, context switching under noise — plus reproducible evaluation and logging." },
-        { phase: "Phase 3", title: "Multi-context Sparse Consensus", status: "planned", due: null, detail: "The core contribution: dynamic reliability-weighted voting over sparse representations for context disambiguation." },
-        { phase: "Phase 4", title: "Experimental Validation", status: "planned", due: null, detail: "Benchmarking against baselines (vanilla HTM, reservoir computing), ablation studies, and statistical analysis for publication." },
+        { phase: "Phase 2", title: "Laminar Encoding/Retrieval Hypothesis", status: "active", due: null, progress: "0 / 9", detail: "A testable hypothesis of how excitatory and inhibitory cells in different cortical layers support encoding versus retrieval of a single memory — it gates cross-column plasticity, temporal memory and the thalamic module." },
+        { phase: "Phase 3", title: "Contextual Task Suite", status: "planned", due: null, progress: "0 / 11", detail: "Benchmark tasks for multi-context learning — sequence disambiguation, overlapping pattern contexts, context switching under noise — plus reproducible evaluation and logging." },
+        { phase: "Phase 4", title: "Multi-context Sparse Consensus", status: "planned", due: null, detail: "The core contribution: dynamic reliability-weighted voting over sparse representations for context disambiguation." },
+        { phase: "Phase 5", title: "Experimental Validation", status: "planned", due: null, detail: "Benchmarking against baselines (vanilla HTM, reservoir computing), ablation studies, and statistical analysis for publication." },
       ],
     },
   },
@@ -177,7 +179,27 @@ window.SITE_DATA = {
 
   // Talks & community. Photos live in /media.
   speaking: {
-    featured: {
+    // Next confirmed talk, shown as a one-line banner. Set to null once it has happened.
+    upcoming: {
+      venue: "ECS 2027 — 15th edition",
+      location: "Düsseldorf",
+      date: "31 May – 2 Jun 2027",
+    },
+    // Featured talks, newest first. imageStyle: "slides" shows images whole (no cropping).
+    featured: [
+    {
+      title: "Building Real AI Agents with OpenClaw and .NET",
+      venue: ".NET Developer Conference (DDC) 2026 · Köln",
+      date: "25 Nov 2026",
+      note: "A live-coded deep dive in the AI Fundamentals track: turning an existing ASP.NET Core + EF Core support-desk API into an on-call AI agent in C#, step by step, on OpenClaw.NET. Runtime and streaming, tools as thin adapters over existing code, SKILL.md skills, guardrails with policy hooks and human approval, session and long-term memory — then the same capabilities served through a C# MCP server and the OpenClaw gateway. The point: an agent is a privileged process reading untrusted text, so the engineering around the model is what makes it production-ready.",
+      tags: ["AI Agents", "OpenClaw", ".NET 10", "Model Context Protocol", "Guardrails"],
+      imageStyle: "slides",
+      images: [
+        { src: "media/ddc2026-stage.jpg", alt: "Indraneel Pole on stage at DDC 2026 in Köln, in front of the slide 'An agent is a loop your code owns'" },
+        { src: "media/ddc2026-guardrails.jpg", alt: "Slide from the DDC 2026 talk: guardrails — code decides first, then a human, then the tool" },
+      ],
+    },
+    {
       title: "Agentic AI in Action: Building Enterprise-Ready AI Systems with MCP & the Microsoft Agent Framework",
       venue: "European Cloud Summit 2026",
       note: "As AI moves from prompt-based models to autonomous, context-aware agents, I walked through an MCP-based architecture built with Semantic Kernel and the Microsoft Agent Framework — drawn from a real customer implementation. How MCP unifies model–tool integration and enables multi-agent ecosystems, the architectural lessons from a live use case, and, just as importantly, what agentic AI can and cannot do.",
@@ -187,6 +209,7 @@ window.SITE_DATA = {
         { src: "media/ecs2026-limitations.jpg", alt: "Indraneel Pole speaking on the limits of agentic AI at European Cloud Summit 2026" },
       ],
     },
+    ],
     more: [
       {
         title: "Enhancing the Vision of Your Software with Azure Cognitive Services",
@@ -204,6 +227,8 @@ window.SITE_DATA = {
   // WRITING — the dual hub. `track: "tech"` (English) or `track: "marathi"`.
   writing: {
     tech: [
+      { title: "The Law of Diminishing Returns Has Finally Caught Up with Software Engineering. AI Might Be Next.", date: "Nov 2026", source: "LinkedIn", excerpt: "AI makes implementation cheaper than ever — but the bottlenecks shift to architecture, integration, verification and maintainability.", url: "https://www.linkedin.com/pulse/law-diminishing-returns-has-finally-caught-up-software-indraneel-pole-neimc/" },
+      { title: "My Own Claude CLI Cheatcode", date: "Jul 2026", source: "LinkedIn", excerpt: "Months of living in the terminal with Claude Code: context as a budget, plan mode first, and the habits that actually changed my days.", url: "https://www.linkedin.com/pulse/my-own-claude-cli-cheatcode-indraneel-pole-o4sue/" },
       { title: "LiteLLM Supply Chain Incident: Technical Lessons for Software Architects", date: "Mar 2026", source: "LinkedIn", excerpt: "What a compromised Python package — installed automatically through build pipelines — teaches architects about supply-chain security.", url: "https://www.linkedin.com/pulse/litellm-supply-chain-incident-technical-lessons-software-pole-za8tf/" },
       { title: "I Left an AI Agent on Moltbook for 24 Hours. Here's What Actually Happened.", date: "Feb 2026", source: "LinkedIn", excerpt: "Running an autonomous agent for a day — and what it exposed about prompt injection, control and real-world \"autonomy\".", url: "https://www.linkedin.com/pulse/i-left-ai-agent-moltbook-24-hours-heres-what-actually-indraneel-pole-up8cf/" },
       { title: "Setting Up n8n Community Edition on Azure — A Real-World Walkthrough (with the Gotchas)", date: "Jan 2026", source: "LinkedIn", excerpt: "Deploying n8n on Azure Container Apps — the real gotchas with Postgres, storage mounts and the Azure CLI.", url: "https://www.linkedin.com/pulse/setting-up-n8n-community-edition-azure-realworld-walkthrough-pole-iilrf/" },
